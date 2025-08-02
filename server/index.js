@@ -1,14 +1,9 @@
 const express = require('express');
-const mongoose = require('mongoose');
 const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
 const rateLimit = require('express-rate-limit');
 require('dotenv').config({ path: './config.env' });
-
-// Import routes
-const authRoutes = require('./routes/auth');
-const userRoutes = require('./routes/user');
 
 const app = express();
 
@@ -42,36 +37,20 @@ app.get('/api/health', (req, res) => {
     status: 'success', 
     message: 'E-Waste Backend is running',
     timestamp: new Date().toISOString(),
-    mongodb: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected'
+    database: 'none'
   });
 });
 
-// Connect to MongoDB
-mongoose.connect(process.env.MONGODB_URI, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-})
-.then(() => {
-  console.log('✅ Connected to MongoDB successfully');
-  
-  // Only add routes after MongoDB is connected
-  app.use('/api/auth', authRoutes);
-  app.use('/api/user', userRoutes);
-})
-.catch((err) => {
-  console.error('❌ MongoDB connection error:', err.message);
-  console.log('💡 Please make sure MongoDB is running:');
-  console.log('   - Install MongoDB: https://docs.mongodb.com/manual/installation/');
-  console.log('   - Start MongoDB: mongod');
-  console.log('   - Or use MongoDB Atlas: https://www.mongodb.com/atlas');
-  
-  // Add a route to inform about MongoDB connection issue
-  app.use('/api/*', (req, res) => {
-    res.status(503).json({
-      status: 'error',
-      message: 'Database connection failed. Please check MongoDB setup.',
-      details: 'MongoDB is not connected. Please start MongoDB or check connection string.'
-    });
+// Basic API endpoints
+app.get('/api', (req, res) => {
+  res.status(200).json({
+    status: 'success',
+    message: 'E-Waste Management System API',
+    version: '1.0.0',
+    endpoints: {
+      health: '/api/health',
+      info: '/api'
+    }
   });
 });
 

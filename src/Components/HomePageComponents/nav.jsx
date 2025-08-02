@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { FaBarcode, FaMapMarkerAlt, FaBook, FaCalendarAlt, FaGift, FaCog, FaChevronDown, FaChevronUp } from 'react-icons/fa';
-import UserProfile from '../AuthComponents/UserProfile';
 import './navbar-fixed.css';
 
 const Navbar = () => {
@@ -53,9 +52,6 @@ const Navbar = () => {
         </Link>
 
         <div className={`nav-links ${isMenuOpen ? 'active' : ''}`}>
-          <div className="mobile-auth-buttons">
-            <UserProfile />
-          </div>
           
           <div className="services-dropdown">
             <div className="services-link" onClick={toggleServices}>
@@ -96,9 +92,7 @@ const Navbar = () => {
           </div>
         </div>
 
-        <div className="auth-buttons">
-          <UserProfile />
-        </div>
+
 
         <div className="mobile-menu-toggle" onClick={toggleMenu}>
           <div className={`hamburger-icon ${isMenuOpen ? 'active' : ''}`}>

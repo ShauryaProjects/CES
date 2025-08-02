@@ -1,10 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Navbar from '../Components/HomePageComponents/nav.jsx';
 import Footer from '../Components/HomePageComponents/footer.jsx';
-import { useAuth } from '../contexts/AuthContext';
-import Alert from '../Components/AuthComponents/Alert.jsx';
 import './LoginPage.css';
 
 const LoginPage = () => {
@@ -12,37 +10,10 @@ const LoginPage = () => {
     email: '',
     password: '',
   });
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-  const [message, setMessage] = useState('');
-  
-  const navigate = useNavigate();
-  const { login, currentUser } = useAuth();
-  
-  useEffect(() => {
-    // If user is already logged in, redirect to homepage
-    if (currentUser) {
-      navigate('/');
-    }
-  }, [currentUser, navigate]);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setError('');
-    setMessage('');
-    setLoading(true);
-    
-    try {
-      await login(formData.email, formData.password);
-      setMessage('Login successful!');
-      // Navigate after a short delay to show success message
-      setTimeout(() => navigate('/'), 1500);
-    } catch (error) {
-      console.error('Login error:', error);
-      setError(error.message || 'Failed to login. Please check your credentials.');
-    } finally {
-      setLoading(false);
-    }
+    alert('Login functionality has been removed from this demo.');
   };
 
   const handleChange = (e) => {
@@ -61,17 +32,7 @@ const LoginPage = () => {
     >
       <Navbar />
       
-      {/* Alert component for showing messages */}
-      {(error || message) && (
-        <Alert 
-          error={error} 
-          message={message} 
-          onClose={() => {
-            setError('');
-            setMessage('');
-          }}
-        />
-      )}
+
       
       <div className="login-content">
         <motion.div
@@ -94,8 +55,7 @@ const LoginPage = () => {
                 onChange={handleChange}
                 required
                 placeholder="Enter your email"
-                disabled={loading}
-              />
+                />
             </div>
             
             <div className="form-group">
@@ -108,7 +68,6 @@ const LoginPage = () => {
                 onChange={handleChange}
                 required
                 placeholder="Enter your password"
-                disabled={loading}
               />
             </div>
 
@@ -117,9 +76,8 @@ const LoginPage = () => {
               className="login-button"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              disabled={loading}
             >
-              {loading ? 'Logging in...' : 'Login'}
+              Login
             </motion.button>
           </form>
 

@@ -3,33 +3,14 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Navbar from '../Components/HomePageComponents/nav.jsx';
 import Footer from '../Components/HomePageComponents/footer.jsx';
-import { useAuth } from '../contexts/AuthContext';
-import Alert from '../Components/AuthComponents/Alert.jsx';
 import './LoginPage.css'; // Reusing styles from login page
 
 const ForgotPasswordPage = () => {
   const [email, setEmail] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-  const [message, setMessage] = useState('');
-  
-  const { resetPassword } = useAuth();
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setError('');
-    setMessage('');
-    setLoading(true);
-    
-    try {
-      await resetPassword(email);
-      setMessage('Password reset email sent. Check your inbox.');
-    } catch (error) {
-      console.error('Password reset error:', error);
-      setError(error.message || 'Failed to reset password. Please try again.');
-    } finally {
-      setLoading(false);
-    }
+    alert('Password reset functionality has been removed from this demo.');
   };
 
   return (
@@ -41,17 +22,7 @@ const ForgotPasswordPage = () => {
     >
       <Navbar />
       
-      {/* Alert component for showing messages */}
-      {(error || message) && (
-        <Alert 
-          error={error} 
-          message={message} 
-          onClose={() => {
-            setError('');
-            setMessage('');
-          }}
-        />
-      )}
+
       
       <div className="login-content">
         <motion.div
@@ -74,7 +45,6 @@ const ForgotPasswordPage = () => {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 placeholder="Enter your email"
-                disabled={loading}
               />
             </div>
 
@@ -83,9 +53,8 @@ const ForgotPasswordPage = () => {
               className="login-button"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              disabled={loading}
             >
-              {loading ? 'Sending...' : 'Reset Password'}
+              Reset Password
             </motion.button>
           </form>
 
