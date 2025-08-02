@@ -46,7 +46,7 @@ const RewardPage = () => {
       title: "$10 Gift Card",
       description: "Redeem for a $10 gift card to your favorite store",
       points: 500,
-      image: "gift-card.jpg",
+      image: "/Reward_images/10$.jpg",
       category: "Gift Cards"
     },
     {
@@ -54,7 +54,7 @@ const RewardPage = () => {
       title: "Plant a Tree",
       description: "We'll plant a tree in your name to help the environment",
       points: 300,
-      image: "tree.jpg",
+      image: "/Reward_images/tree.jpg",
       category: "Environmental"
     },
     {
@@ -62,7 +62,7 @@ const RewardPage = () => {
       title: "$25 Gift Card",
       description: "Redeem for a $25 gift card to your favorite store",
       points: 1000,
-      image: "gift-card-premium.jpg",
+      image: "/Reward_images/25$.jpg",
       category: "Gift Cards"
     },
     {
@@ -70,23 +70,23 @@ const RewardPage = () => {
       title: "Eco-Friendly Water Bottle",
       description: "Get a reusable water bottle made from recycled materials",
       points: 800,
-      image: "water-bottle.jpg",
+      image: "/Reward_images/Bottle.jpg",
       category: "Merchandise"
     },
     {
       id: 5,
-      title: "Free Pickup Service",
+      title: "Flipkart discount coupon(40% OFF)",
       description: "Get a free pickup for your next e-waste recycling",
       points: 600,
-      image: "pickup.jpg",
+      image: "/Reward_images/Flipkart.jpg",
       category: "Services"
     },
     {
       id: 6,
-      title: "Donate to Environmental Charity",
+      title: "Amazon discount coupon(40% OFF)",
       description: "Donate your points to support environmental initiatives",
       points: 400,
-      image: "charity.jpg",
+      image: "/Reward_images/Amazon.jpg",
       category: "Environmental"
     }
   ];
@@ -225,6 +225,7 @@ const RewardPage = () => {
             whileHover={{ y: -10, boxShadow: "0 10px 30px rgba(0, 0, 0, 0.2)" }}
           >
             <div className="reward-image">
+              <img src={reward.image} alt={reward.title} />
               <div className="reward-category">{reward.category}</div>
             </div>
             <div className="reward-content">

@@ -17,11 +17,13 @@ import PrivacyPolicy from "./Pages/PrivacyPolicy";
 import TermsOfService from "./Pages/TermsOfService";
 import { AuthProvider } from "./contexts/AuthContext";
 import ProtectedRoute from "./Components/AuthComponents/ProtectedRoute";
+import ScrollToTop from "./Components/ScrollToTop";
 
 const App = () => {
   return (
     <AuthProvider>
       <Router>
+        <ScrollToTop />
         <Routes>
           {/* Public routes */}
           <Route path="/" element={<HomePage />} />
@@ -37,10 +39,10 @@ const App = () => {
           <Route path="/terms" element={<TermsOfService />} />
           <Route path="/schedule-pickup" element={<SchedulePickupPage />} />
           <Route path="/rewards" element={<RewardPage />} />
+          <Route path="/track-device" element={<TrackDevicePage />} />
           
           {/* Protected routes */}
           <Route element={<ProtectedRoute />}>
-            <Route path="/track-device" element={<TrackDevicePage />} />
             <Route path="/feedback" element={<FeedbackPage />} />
           </Route>
         </Routes>
